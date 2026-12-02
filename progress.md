@@ -33,12 +33,12 @@
 - [x] Module 2 Lesson 19: pip and Virtual Environment Basics - Passed (2026-11-25; explicit-interpreter alternative)
 - [x] Module 2 Lesson 20: Introduction to requests - Passed (2026-11-26)
 - [x] Friday Review #11: HTTP Response Report Generator - Passed (2026-11-27)
-- Current topic: HTTP response report integration - Passed (2026-11-27)
-- Module 2 Lesson 21: NOT STARTED
+- Current topic: Basic HTTP Response Header Reader - Passed (2026-12-02)
+- [x] Module 2 Lesson 21: Introduction to HTTP Response Headers - Passed (2026-12-02)
 - [x] Module 2 Lesson 16: Basic File Reading - Passed (2026-11-15)
 - [x] Module 2 Lesson 12: Functions with Multiple Parameters - Passed (2026-10-28)
 - Module 1 Final Review initial closed-book recall: 7 / 12
-- Next confirmed task: Do not start Lesson 21 or JR-20; wait for the Daily Learning Supervisor
+- Next confirmed task: Do not start Lesson 22 or JR-20; wait for the Daily Learning Supervisor
 
 ### Current Saturday Business Tool
 
@@ -1924,3 +1924,45 @@ Verified skills:
 - Suggested Git Commit: Complete Friday Review 11 HTTP response report integration
 - Git Status: Student explicitly authorized this review commit and push; execution follows this record update. Existing lessons and projects unchanged
 - Next Confirmed Task: Module 2 Lesson 21 NOT STARTED; no JR-20 implementation or another lesson today; wait for Daily Learning Supervisor
+
+## 2026-12-02 - Module 2 Lesson 21: Introduction to HTTP Response Headers
+
+### Standardized Lesson Summary
+
+- Date: 2026-12-02
+- Day: Wednesday
+- Session Type: Core Python Learning Day
+- Available Time: 30 minutes (provided budget; elapsed duration not measured)
+- Tracker ID: JR-19
+- Module: Module 2 - Structured Data & Reusable Python
+- Lesson: Module 2 Lesson 21 - Introduction to HTTP Response Headers
+- Exercise: Basic HTTP Response Header Reader
+- Final Status: Passed after corrections and final real-response-path restoration
+- Code Personally Written: Student wrote imports, function/parameter, GET/timeout, response.headers return, approved URL, caller assignment, selected-name List, membership/reading, counters and output; student made all code corrections and fixture substitutions. Codex created instructions and blank area, provided progressive guidance, inspected saved source and documented; did not edit implementation
+- Initial Knowledge Score /8: 7 / 8, preserved. Header name confused with value; corrected Server as name and ExampleServer as value
+- Knowledge Corrections: Headers are response metadata in a case-insensitive Dictionary-like mapping, not an ordinary dict in every respect; status versus Headers distinguished. Local response contains Response Object; caller headers receives returned mapping. Header name/value and selected-name List versus mapping membership required reinforcement
+- Environment Verification: Existing .venv/Scripts/python.exe read-only check printed intended interpreter and requests module path inside .venv/Lib/site-packages. Sandbox initially denied base interpreter access, authorized read-only retry succeeded. No recreation, reinstall or security-setting changes. Student instructed to use explicit interpreter for runs; pasted outputs did not include full invocation commands
+- Actual Test Endpoint: https://example.com only; one actual student-reported GET execution for real retrieval, timeout=10. Offline fixtures did not call request function; no additional network calls by Codex
+- Response Headers Verification: Actual full student output recorded Content-Type present, Content-Length NOT DETECTED and Server present. Final code restored headers = get_response_headers(url), verified statically without another request
+- Actual Header Names and Values: Content-Type = text/html; charset=utf-8; Server = cloudflare; Content-Length not detected. Actual counts checked 3, present 2, not detected 1. These are observed response values, not permanent endpoint guarantees
+- Dictionary Membership Verification: for name in selected_headers, if name in headers before headers[name]. No Dictionary get/items or new processing concepts
+- Missing-Header Verification: Actual missing Content-Length, partially populated fixture, empty fixture and custom missing Server all handled without reported KeyError
+- Counter Verification: Counters initialized before loop, present/missing updated in respective branches, len(selected_headers) used after loop. Every test totals present + missing = checked 3
+- Function Responsibility Verification: get_response_headers has one url parameter, one GET with timeout=10 and return response.headers; no printing, counters, membership checks or file writing inside it
+- Return Verification: Student clarified function requests/returns rather than stores; final follow-up correctly identified caller headers rather than local response as receiving variable
+- Execution-Order Verification: Approved URL prepared, function called and result received before membership iteration and value access. Import moved to top by student; standalone comparison removed because it would not report validation in script
+- Practical Tests: 6 / 6 passed. Test 1 existing environment/import. Test 2 actual Headers output 3/2/1 and observed values. Test 3 offline Content-Type=text/html, Content-Length=100, Server=DemoServer yielded 3/3/0 and exact values. Test 4 only Content-Type=application/json yielded 3/1/2 without KeyError. Test 5 empty mapping yielded 3/0/3 without KeyError. Test 6 custom Content-Type=text/html, Content-Length=120, Practice=111 yielded 3/2/1, Server missing and unrelated Practice ignored. Same processing loop reused; final actual execution path restored
+- Student-Designed Prediction: Student chose two selected names, missing Server and unrelated Practice. Initially used invalid Dictionary syntax and confused names/values, then corrected before running. Predicted actual values text/html and 120, counts checked 3/present 2/missing 1; clarified Practice is not iterated because absent from selected_headers. Actual output matched after guidance
+- Debugging Challenge: Exactly one fictional absent Header indexed before membership. Student identified order error, KeyError and membership-before-reading rule, proposed moving assignment into if. Pasted example had inconsistent indentation; explained both statements must align inside if. No erroneous debug code added to exercise
+- Understanding Check: Passed after follow-up on Response Object versus Header mapping, function responsibility and caller receiving variable. Student explained missing-key safety, processing after response, no automatic vulnerability conclusion, function sends GET/returns mapping, caller variable headers. Header values may vary even when present; explicitly reinforced rather than claiming independent initial recall
+- Security Evidence Limitation Understanding: Student stated Header absence does not establish vulnerability and other evidence must be checked. Fictional fixtures clearly described as processing tests, not real server evidence
+- Carry-Forward Weakness Observation: Function versus variable, local response versus caller headers, Header name versus value, selected List versus available mapping, consistent naming and fixture setup needed progressive hints. Exception-scope weakness not retested in this lesson. Historical Module 1 initial recall 7/12 and Review 11 initial 10/12 preserved; no restart
+- Errors Encountered: List/list mismatch, comma-separated rather than separate output lines, full-width Dictionary colon, wrong fixture values, forgetting to remove extra fixture keys, custom Dictionary equals sign and underscore in Header name, unrelated Header explanation, forgetting final path restoration. All corrected by student before final review; no fabricated runtime failures
+- Corrections Understood: Consistent selected_headers variable, newline output, English colon syntax, fixtures change only data, membership before indexing, List determines names checked, actual versus fictional evidence, caller receives mapping through return. Import placement and removal of unused comparison explained
+- Environment or Network Blockers: Initial sandbox interpreter access denied, authorized inspection succeeded. Actual GET succeeded; no student network failure reported, no retry storm, TLS unchanged
+- Codex Review: Passed final saved source, exact title/labels, approved URL, one GET per normal run, timeout, clear function, real Headers return, selected List and len, membership-safe access, counters, execution order, offline fixtures, restored path, no prohibited concepts, student ownership, AGENTS.md and no unrelated modifications. Automated suite or independent network capture not claimed
+- Files Changed: exercises/module_02/lesson_21_basic_http_response_header_reader.py, progress.md, learning_log.md
+- Secrets / Private-Data Check: Public demo URL, fictional fixtures and observed general response metadata only; no credentials, tokens, cookies or private business data. git check-ignore matched .venv/Scripts/python.exe; git ls-files .venv empty
+- Suggested Git Commit: Complete Module 2 Lesson 21 HTTP response headers
+- Git Commit / Push Status: Student explicitly authorized Lesson 21 commit and push; execution follows this record update
+- Next Confirmed Task: Do not start Lesson 22 or JR-20; wait for Daily Learning Supervisor
