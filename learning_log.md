@@ -2462,3 +2462,49 @@
 - Git Status: Student explicitly authorized Review 12 commit and push; execution follows this record update
 - Evidence Quality: Student actual outputs plus saved source/report/fixture and hash inspection, real versus fictional distinguished; no independent packet capture or automated suite claimed. Corrections and equivalent missing-file method explicitly documented
 - Next Confirmed Task: Module 2 Lesson 22 NOT STARTED; JR-20 NOT STARTED; wait for Daily Learning Supervisor
+
+## 2026-12-07 - Module 2 Lesson 22: Basic Network Exception Handling
+
+### Standardized Lesson Summary
+
+- Date: 2026-12-07
+- Day: Monday
+- Session Type: Core Python Learning Day
+- Tracker ID: JR-19
+- Available Time: 30 minutes provided; elapsed duration not measured
+- Module: Module 2 - Structured Data & Reusable Python
+- Lesson: Module 2 Lesson 22 - Basic Network Exception Handling with requests
+- Exercise: Safe HTTP Response Checker
+- Final Status: Passed after corrections
+- Code Personally Written: Student wrote request function/parameter/GET timeout/return, caller, both specific handlers, Boolean state, membership-safe Header reading and outputs; student corrected all implementation issues. No core implementation edits by Codex
+- AI Assistance: Created blank exercise scaffold, progressive review and hints, isolated offline harness, records and cleanup; no complete student solution supplied
+- Initial Recall Score /5: 4/5, preserved. Parameter initially confused with receiving returned contents; unrelated double example corrected parameter=3, return=6, receiving variable=answer
+- Initial New Knowledge Score /6: 6/6, preserved. ConnectionError answer network exception refined to connection problems; subsequent testing revealed 404 versus connection-failure confusion, honestly corrected
+- Knowledge Corrections: Whole Response returned, parameters receive inputs; exception handling requires call within try, success only after return; 404 is a received response, not ConnectionError; missing Response cannot supply status/Headers; no fabricated status
+- Independent Program Design: Function requests/returns, successful Response permits processing; try placement clarified by guiding question; Boolean false-before/true-after independently answered. Function role restated as request plus return
+- Environment Verification: Existing .venv interpreter and requests module path printed via authorized read-only check after sandbox access denial. No reinstall/recreation/security change; Lesson 19 formal completion reused. Student instructed to use explicit interpreter, pasted live output did not include command
+- Actual HTTP Response Verification: Student actual approved https://example.com run reported normal response; one GET in source, timeout=10, no exception messages. Codex sent no extra live requests
+- Actual HTTP Status Code: 200
+- Actual Content-Type: text/html; charset=utf-8
+- Timeout Simulation Result: Passed controlled offline requests.exceptions.Timeout; exact Request timed out.; no status, Header processing or success output
+- ConnectionError Simulation Result: Passed controlled offline requests.exceptions.ConnectionError; exact Connection failed.; no status, Header processing or success output
+- HTTP Error Status Verification: Offline real requests.Response fixture status 404 and Content-Type=text/html processed normally, status and Header displayed, success message present, neither failure message. Not real server evidence
+- Success-State Verification: False initialized before try, True only after function return, response processing and final success both guarded. Redundant True assignment removed by student; false in except retained harmlessly
+- Function Responsibility Verification: Independently Correct in submitted code; function has exactly one url parameter, GET timeout=10 and returns whole object; no report/Header handling inside. Earlier recall terminology required correction; no broad mastery claim
+- Exception Scope Verification: Corrected After Hint overall. Call was inside try in initial code, but used unverified try-else. Student converted to Boolean gate after instruction; final try encloses call and state update only. Later explanation required guiding question that handlers cannot catch call outside try
+- Execution Order Verification: Corrected After Hint. Boolean timing design initially correct; implementation try-else replaced by success gate, redundant assignment removed; simulated failure and debugging explanations required reinforcement
+- Practical Tests: 6/6 passed. (1) environment/import. (2) actual live 200/Content-Type/success output. (3) offline Timeout. (4) offline ConnectionError. (5) offline 404 processed normally. (6) student-selected ConnectionError rerun separately after corrected pre-run prediction; matched failure-only output
+- Student-Designed Prediction: Selected D ConnectionError; initially predicted Response exists and Headers processed, then corrected before test to no returned Response, no processing/success, Connection failed. Actual isolated rerun matched corrected prediction, not independent initial prediction
+- Debugging Challenge: Exactly one fictional success=True before request. Student found wrong initial True, initially only predicted timeout message and False correction; guided on subsequent undefined response access. Student correctly answered set True after function successfully returns. Passed after hints
+- Understanding Check: Passed after follow-up. Function request/return, response type, Timeout versus connection failure, no processing/fake status without response, success/failure paths understood. try rationale and received 404 versus no response required correction; final answers call outside try not caught, 404 has Response and Headers can be read
+- Carry-Forward Weakness Observation: Function Responsibility=Independently Correct in implementation; Exception Scope=Corrected After Hint; Execution Order=Corrected After Hint. Verbal explanations still need reinforcement. Preserve historical Module 1 initial recall 7/12 and all previous scores/records
+- Hint Levels Required: Levels 1-2 guiding explanations and questions, specific partial Boolean rewrite instructions after genuine complete attempt; no full program supplied. Wrong predictions and corrected answers preserved
+- Environment or Network Blockers: Sandbox base-interpreter denial resolved with authorized read-only check. First Codex inline harness command failed quoting with SyntaxError before running student program; replaced by temporary file, all simulations succeeded. Student program had no reported live network failure. No TLS disabling or network retries
+- Codex Review: Passed final source, correct approved URL, one request, timeout, focused function and try, two specific handlers, no broad catch, state gates, membership-before-reading, exact labels, real/simulated separation, AGENTS.md and student ownership. Duplicate if success and except false resets are harmless; not unrelated refactor targets
+- Files Changed: exercises/module_02/lesson_22_safe_http_response_checker.py, progress.md, learning_log.md
+- Temporary Testing Artifacts: Codex-created lesson22_offline_harness_tmp.py used unittest.mock/runpy with stdout capture and assertions, intercepted requests.get, verified exactly one invocation and approved URL/timeout, then removed. Infrastructure explicitly not required student syntax; student code unchanged
+- Secrets / Private-Data Check: Public demonstration URL and generic response metadata only; no credentials/tokens/cookies/private data. .venv ignored, git ls-files .venv empty
+- Evidence Quality: Live evidence student-reported actual output plus inspected source; offline evidence tool-run controlled simulations with actual requests.Response, assertions and captured output. No live failure or packet capture claim. Corrected prediction distinguished from independent success
+- Suggested Git Commit: Complete Module 2 Lesson 22 network exception handling
+- Git Commit / Push Status: Student explicitly authorized Lesson 22 commit and push; execution follows this record update
+- Next Confirmed Task: Do not start Lesson 23, JSON Processing or JR-20; wait for Daily Learning Supervisor
