@@ -1,0 +1,5 @@
+[
+    {"id": 201, "role": "user"},
+    {"id": 202, "role": "admin"},
+    {"id": 202, "role": "viewer"}
+]
