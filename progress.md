@@ -37,14 +37,15 @@
 - [x] Module 2 Lesson 23: Introduction to JSON File Reading - Passed (2026-12-09; after corrections)
 - [x] Module 2 Lesson 24: HTTP JSON Response Processing - Passed (2026-12-14; offline simulation, after corrections)
 - [x] Module 2 Lesson 25: Introduction to JSON File Writing - Passed (2026-12-16; after corrections)
-- Current topic: API User Analysis JSON Report Writer - Passed (2026-12-16)
+- [x] Module 2 Lesson 26: JSON Parsing Exception Handling - Passed (2026-12-17; after corrections)
+- Current topic: Safe JSON User Records Analyzer - Passed (2026-12-17)
 - [x] Module 2 Lesson 22: Basic Network Exception Handling - Passed (2026-12-07; after corrections)
 - JR-20: NOT STARTED
 - [x] Module 2 Lesson 21: Introduction to HTTP Response Headers - Passed (2026-12-02)
 - [x] Module 2 Lesson 16: Basic File Reading - Passed (2026-11-15)
 - [x] Module 2 Lesson 12: Functions with Multiple Parameters - Passed (2026-10-28)
 - Module 1 Final Review initial closed-book recall: 7 / 12
-- Next confirmed task: Wait for Daily Learning Supervisor; do not start Lesson 26 or JR-20
+- Next confirmed task: Wait for Daily Learning Supervisor; do not start Lesson 27 or JR-20
 
 ### Current Saturday Business Tool
 
@@ -2203,3 +2204,50 @@ Verified skills:
 - Suggested Git Commit: Complete Module 2 Lesson 25 JSON file writing
 - Git Commit / Push Status: Student explicitly authorized Lesson 25 commit and push; execution follows this record update
 - ONE Next Task: Wait for Daily Learning Supervisor; do not start Lesson 26, JSONDecodeError handling or JR-20
+
+## 2026-12-17 - Module 2 Lesson 26: JSON Parsing Exception Handling
+
+### Standardized Lesson Summary
+
+- Date / Day: 2026-12-17 / Thursday
+- Session Type / Time: Core Python Learning Day / 30 minutes provided, elapsed duration not measured
+- Tracker / Module: JR-19 / Module 2 - Structured Data & Reusable Python
+- Lesson / Exercise: Lesson 26 - JSON Parsing Exception Handling / Safe JSON User Records Analyzer
+- Final Status: Passed after corrections
+- Code Personally Written: Student independently submitted complete loader, analysis function, caller try with both specific handlers, success gating, counters/result/return, output and dump. Codex created blank scaffold and original fixture, inspected but never edited core code
+- AI Assistance: Concept examples, independent design questions, focused corrective prompts, saved-file/hash inspections, tests guidance and records. No complete implementation supplied
+- Initial Recall Score /6: 6/6, preserved
+- Initial New Knowledge Score /8: 8/8, preserved; invalid syntax distinguished from unexpected data structure
+- Knowledge Corrections: try scope concerns protected operation, not just position before except; w output only after analysis; success after parsing, not before; error branches print and skip work rather than return fields or necessarily terminate whole program
+- Independent Program Design: Function roles/returns and loaded-data-before-analysis correct. Initially described try position without scope and output opening during try; guided choice corrected to load call only and post-analysis opening. Later success-order explanation and debugging required reinforcement
+- Function Responsibility Verification: Independently Correct in design and submitted implementation; load_user_records(filename) opens r/parses/returns; analyze_user_records(records) classifies/counts/returns one result Dictionary. No file actions inside analysis or analysis in loader
+- Exception Scope Verification: Corrected After Hint in design; initial complete submitted code has focused loader-call try with success assignment, separate FileNotFoundError/json.JSONDecodeError handlers. No broad catch; unrelated analysis/output errors not hidden
+- Execution Order Verification: Corrected After Hint overall design and understanding; submitted code independently correct. Both exception branches set False, successful return sets True, guarded analysis before w open, dump before saved confirmation. No initial False required here because all three continuing paths assign success
+- FileNotFoundError Verification: Only missing file handling, exact JSON file not found.; no invented records, statistics, output overwrite or success
+- JSONDecodeError Verification: Exact Invalid JSON format. for malformed/empty input; no traceback or false analysis/output; local json.load only, no HTTP parsing exception lesson
+- Missing-File Test: Actual input absent, backup present, source unchanged and student actual missing output. Existing report hash unchanged 4D971507361834CC897616A585AAB3F6FC9EC66236E25F259F69AA7827B8D632; fixture restored
+- Invalid JSON Test: Actual trailing comma fixture inspected, controlled error output; same original report hash retained
+- Empty-File Test: Actual length0, controlled error output, student correctly explained empty file invalid versus [] valid. Student had additionally run valid [] before empty-file output, revealed when report hash changed to zero report; sequence clarified honestly, no original-hash preservation claim for that intervening run
+- Empty Array Test: Student supplied actual [] output after explaining run sequence; counts0/0/0/0 and saved success, valid zero report inspected as later preservation baseline
+- Valid JSON Processing: Original IDs101 user/102 admin/103 viewer/104 user ->4/2/1/1, matching actual terminal and JSON; final input restored and report regenerated/inspected
+- Report Preservation Verification: Missing and trailing-comma runs preserve original hash. Zero report baseline hash974B15006AA2C14959EC6D89142960741CD4ECADC8D59A93BEA2C99F35A0A0A9. Student renamed output to backup, kept empty invalid input, ran and produced controlled error; output path absent, backup present with zero-baseline hash. Restored backup, then final student missing-comma run preserved same zero report hash. No output created on failure with missing report
+- Output JSON Verification: Dedicated lesson_26_user_analysis_report.json, dump(result,file,indent=4), numeric values, all required keys, category sum4, no hard-coded totals; final saved values4/2/1/1
+- Practical Tests /7: 7/7 passed: original valid JSON; renamed missing input; trailing comma; empty file; valid []; report preservation existing and nonexistent output; custom missing-comma case. Same core implementation throughout, failures have only title and specific error, no traceback/statistics/success
+- Student-Designed Prediction: Selected A missing comma but ran once before prediction and initially supplied trailing-comma fixture. Required corrected fixture guidance, curly quote correction and saving check; final actual two records missing intervening comma verified before rerun. Predicted JSONDecodeError/no analysis/statistics/report changes/success correctly after initial unpredicted run; rerun matched. Not independent first-attempt test-design pass
+- Debugging Challenge: Exactly one fictional success=True before load with handler not resetting it. Student initially blamed position outside try and proposed True inside try before load; guiding question corrected False before load and True only after successful return. Explained possible undefined records access. Passed after hints, not independent
+- Understanding Check: Passed after follow-up. Separate responsibilities, syntax error versus missing file, no analysis without data, preservation of valid reports, valid syntax not schema guarantee understood. Empty file versus [] clarified explicitly; initial flow placed success before parsing, corrected final answers True after parse and skip if success on failure
+- Carry-Forward Weakness Observation: Function Responsibility=Independently Correct; Exception Scope=Corrected After Hint in design; Execution Order=Corrected After Hint in design/debug/understanding though submitted implementation correct. Variable Naming/Data Classification independently correct in code. Independent mastery of success-state explanations still requires reinforcement
+- Hint Levels Required: Levels1-2 scope/order choices, debugging and flow prompts; partial fixture examples/instructions after repeated setup errors. No core solution or silent replacement. Initial scores and corrected versus independent answers preserved
+- Corrections Understood: Distinguish file availability from syntax, multiple specific except branches, only loaded data permits analysis, result before w open, no false report/success, safe backup/restore and syntax-specific test input
+- Unresolved Issues: No Lesson26 functional blocker. Full schema/type validation and HTTP response JSON error handling outside scope; success-state recall/design remains carry-forward weakness. Earlier Lesson24 unchanged
+- Environment Verification: Existing .venv interpreter/json library path verified read-only after sandbox denial and authorized retry; no installs, recreation, network or policy change. Student supplied actual outputs, explicit command instructed; invocation not included in all pastes
+- Lesson 25 Evidence Recovered: Prior78041d1, initial recall6/6/new8/8, practical6/6, debug independently passed; function/order design corrected after hints. Prior records preserved
+- Lesson 19 Supervisor Evidence: Existing formal record Passed via explicit-interpreter alternative,7/7 equivalent tests, activation/deactivation unverified. Manager Pending Verification discrepancy remains reported, not silently adjudicated or retested
+- Code Review: Passed final source, both focused functions/returns, specific catches, correct state/guards, counters before loop, accurate roles/result/len, valid empty array, no premature truncation, preserved reports, after-close success, no prohibited concepts, offline and AGENTS.md/student ownership. import trailing whitespace cosmetic only, no silent cleanup
+- Files Created or Modified: exercises/module_02/lesson_26_safe_json_user_records_analyzer.py, lesson_26_api_users.json, lesson_26_user_analysis_report.json, progress.md, learning_log.md
+- Fixture Restoration: Original four records and corresponding4/2/1/1 report restored; no remaining backups or earlier lesson edits
+- Secrets / Private-Data Check: Fictional IDs/roles/counts only; no credentials/tokens/cookies/private information. .venv ignored, git ls-files .venv empty, unrelated tracked files unchanged
+- Evidence Quality: Student actual terminal/report outputs, source/fixture/path/hash inspections. No automated program execution or suite by Codex claimed; extra [] run disclosed and separated from initial hash baseline, pre-prediction custom run not counted as independent prediction
+- Suggested Git Commit: Complete Module 2 Lesson 26 JSON exception handling
+- Git Commit / Push Status: Student explicitly authorized Lesson 26 commit and push; execution follows this record update
+- ONE Next Task: Wait for Daily Learning Supervisor; do not start Lesson 27 or JR-20
