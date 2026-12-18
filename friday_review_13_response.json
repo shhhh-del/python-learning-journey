@@ -1,0 +1,9 @@
+{
+    "status_code": 200,
+    "users": [
+        {"id": 501, "role": "user"},
+        {"id": 502, "role": "admin"},
+        {"id": 503, "role": "viewer"},
+        {"id": 504, "role": "user"}
+    ]
+}
